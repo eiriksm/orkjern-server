@@ -53,6 +53,12 @@
         dest: /etc/profile.d/vendor-bin.sh
         content: 'export PATH="$PATH:vendor/bin"'
         mode: '0644'
+    - name: Disable session upload progress for php-fpm
+      copy:
+        dest: /etc/php/{{ php_default_version_debian }}/fpm/conf.d/99-session-upload-progress.ini
+        content: "session.upload_progress.enabled = Off\n"
+        mode: '0644'
+      notify: restart php-fpm
     - name: Add letsencrypt cron job
       cron:
         name: "letsencrypt renew cron"
